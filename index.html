@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nur Aslam · AI Engineer</title>
+<link rel="prefetch" href="case-telis.html"><link rel="prefetch" href="case-insider.html">
+<style>@view-transition{navigation:auto}</style>
+<meta name="description" content="Muh Nur Aslam, AI Engineer in Jakarta. Production LLM, RAG and AI agent systems.">
+<link rel="preload" as="image" href="assets/photo.jpg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken.woff2" crossorigin>
+<style>
+@font-face{font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 600; font-stretch: 100%; font-display: swap; src: url(assets/fonts/bricolage.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 800; font-stretch: 100%; font-display: swap; src: url(assets/fonts/bricolage.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/hanken.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/hanken.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/hanken.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/hanken.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{
+  --bg:#0e100f;--fg:#fffce1;--muted:#bbbaa6;--dim:#7c7c6f;--panel:#191919;--panel2:#242424;--line:#2c2d29;
+  --green:#0ae448;--lime:#abff84;--pink:#fec5fb;--orange:#ff8709;--lilac:#9d95ff;--blue:#00bae2;--yellow:#fffb84;
+  --display:"Bricolage Grotesque",Arial,sans-serif;--body:"Hanken Grotesk",Arial,sans-serif;
+}
+html.morning{--bg:#f4f1e6;--fg:#141513;--muted:#55564f;--dim:#85867c;--panel:#e9e5d6;--panel2:#dfdac8;--line:#d4cfbd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;font-variant-numeric:tabular-nums}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.95}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--green)}
+.links{display:flex;gap:6px;align-items:center}
+.roll{position:relative;display:inline-block;overflow:hidden;height:1.4em;line-height:1.4em;text-decoration:none;font-size:15px;font-weight:600;padding:0 10px}
+.roll span{display:block;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.roll span+span{position:absolute;left:10px;top:100%;color:var(--green)}
+.roll:hover span{transform:translateY(-100%)}
+.clock{font-size:13px;color:var(--dim);white-space:nowrap}
+.toggle{display:flex;background:var(--panel);border-radius:99px;padding:3px;position:relative;border:0;cursor:pointer;color:var(--fg)}
+.toggle span{position:relative;z-index:1;padding:6px 12px;font-size:13px;font-weight:600}
+.toggle i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--fg);border-radius:99px}
+.toggle span.on{color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn-green{background:var(--green);color:#0e100f}.btn-green:hover{background:var(--lime)}
+.btn-ghost{background:var(--panel);color:var(--fg)}.btn-ghost:hover{background:var(--panel2)}
+
+/* hero */
+.hero{padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.35fr .85fr;gap:30px;align-items:start}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);background:var(--panel);padding:7px 14px;border-radius:99px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.hero h1{font-size:clamp(54px,7.4vw,104px);margin:26px 0 24px}
+.hero h1 .rot{display:block;color:var(--green);min-height:1em;white-space:nowrap}
+.lede{max-width:600px;color:var(--muted);font-size:19px}
+.lede b{color:var(--fg);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.drag-hint{font-size:13px;color:var(--dim);margin-top:26px;display:flex;gap:8px;align-items:center}
+.drag-hint kbd{font-family:var(--body);font-size:12px;font-weight:700;background:var(--panel);border-radius:6px;padding:2px 7px;color:var(--fg)}
+
+/* lanyard */
+.stage{position:relative;height:700px}
+.lanyard{position:absolute;left:50%;top:-130px;width:360px;margin-left:-180px;transform-origin:50% 0}
+.strap{width:32px;height:180px;margin:0 auto;background:var(--green);transform-origin:50% 0;border-radius:0 0 6px 6px}
+.clip{width:56px;height:24px;margin:-4px auto 0;background:#cfcfc4;border-radius:8px}
+.card{position:relative;width:360px;height:580px;margin-top:10px;cursor:grab;transform-style:preserve-3d;user-select:none;-webkit-user-select:none;touch-action:pan-y;will-change:transform}
+.lanyard{will-change:transform}
+.face{position:absolute;inset:0;border-radius:28px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:#f5f1ea;color:#1a1a1a}
+.front .head{background:var(--orange);display:flex;justify-content:space-between;align-items:center;padding:19px 24px}
+.front .head .logo{font-size:19px;color:#1a1a1a}
+.badge-id{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.12em}
+.photo{margin:20px 22px 0;height:288px;border-radius:18px;overflow:hidden;background:#dfe3e6}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;pointer-events:none}
+.front h3{font-size:29px;margin:20px 24px 4px;letter-spacing:-.02em}
+.front .role{margin:0 24px;color:#555;font-size:15px}
+.chips{display:flex;gap:8px;margin:15px 24px 0}
+.chip{border-radius:99px;padding:5px 13px;font-size:13px;background:#e9e4da}
+.hint{position:absolute;right:22px;bottom:16px;font-size:12px;font-weight:700;color:#c96a00}
+.back{background:#191919;color:#fffce1;transform:rotateY(180deg);padding:26px;display:flex;flex-direction:column}
+.back .row1{display:flex;justify-content:space-between;align-items:center}
+.back .row1 .logo{color:var(--lime);font-size:19px}
+.back .row1 .lbl{font-size:12px;letter-spacing:.14em;color:#7c7c6f;font-weight:700}
+.back h3{font-size:33px;margin:28px 0 22px}
+.back dl{display:grid;gap:11px;font-size:15px}
+.back dt{font-size:11px;letter-spacing:.14em;color:#7c7c6f;font-weight:700;text-transform:uppercase}
+.back .btn{margin-top:auto;align-self:flex-start}
+.back .hint{color:#7c7c6f}
+
+/* marquee */
+.marquee{overflow:hidden;background:var(--green);color:#0e100f;padding:16px 0;position:relative;z-index:2}
+.track{display:flex;width:max-content}
+.track span{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.02em;padding-right:44px;display:inline-flex;align-items:center;gap:44px;white-space:nowrap}
+.track span:after{content:"";width:12px;height:12px;border-radius:50%;background:#0e100f}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:100px}
+.stat{background:var(--panel);border-radius:24px;padding:26px}
+.stat .num{font-family:var(--display);font-weight:800;font-size:60px;letter-spacing:-.04em;line-height:1}
+.stat:nth-child(1) .num{color:var(--green)}.stat:nth-child(2) .num{color:var(--pink)}.stat:nth-child(3) .num{color:var(--orange)}.stat:nth-child(4) .num{color:var(--blue)}
+html.morning .stat .num{color:var(--fg)!important}
+html.morning .hero h1 .rot{color:#0a8f35}
+html.morning .front{outline:1px solid #d4cfbd;outline-offset:-1px}
+html.morning .marquee{background:#141513;color:var(--green)}html.morning .track span:after{background:var(--green)}
+.stat p{color:var(--muted);margin-top:12px;font-size:15px}
+
+section.block{padding:120px 0 20px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(54px,7vw,104px)}
+.sec-head p{max-width:420px;color:var(--muted)}
+
+/* work carousel */
+.wctl{display:flex;align-items:center;gap:16px}
+.wctl .count{font-family:var(--display);font-weight:800;font-size:22px;min-width:76px}
+.wctl .count b{color:var(--green)}
+.arrow{width:50px;height:50px;border-radius:50%;border:0;background:var(--panel);color:var(--fg);font-size:20px;cursor:pointer}
+.arrow:hover{background:var(--panel2)}
+.viewport{overflow:hidden;padding-left:max(40px,calc((100vw - 1320px)/2 + 40px));cursor:grab;touch-action:pan-y}
+.viewport:active{cursor:grabbing}
+.wtrack{display:flex;gap:18px;width:max-content;padding-right:40vw}
+.pcard{width:440px;height:520px;border-radius:28px;padding:30px;display:flex;flex-direction:column;color:#0e100f;flex:none;user-select:none;-webkit-user-select:none;position:relative}
+.pcard .yr{font-size:14px;font-weight:700;opacity:.7}
+.pcard .kind{align-self:flex-start;margin-top:12px;font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px;background:rgba(14,16,15,.1)}
+.pcard .kind:first-letter{text-transform:uppercase}
+.pcard[data-case] .kind{background:#0e100f;color:#fffce1}
+.pcard h3{font-size:46px;margin:14px 0 14px}
+.pcard p{font-size:16px}
+.pcard .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.pcard .tags span{background:rgba(14,16,15,.1);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.pcard .open{position:absolute;top:26px;right:26px;width:46px;height:46px;border-radius:50%;background:#0e100f;color:#fffce1;display:grid;place-items:center;font-size:20px;transform:scale(.9);opacity:0;pointer-events:none}
+.bar{height:4px;background:var(--line);border-radius:99px;margin:30px 40px 0;max-width:1240px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);transform-origin:left;transform:scaleX(.125)}
+.c-green{background:var(--green)}.c-pink{background:var(--pink)}.c-lilac{background:var(--lilac)}.c-orange{background:var(--orange)}.c-blue{background:var(--blue)}.c-yellow{background:var(--yellow)}.c-lime{background:var(--lime)}.c-cream{background:#f5f1ea}
+
+/* detail overlay */
+.detail{position:fixed;inset:0;z-index:80;display:none;color:#0e100f;transform-origin:0 0}
+.detail .in{max-width:1100px;margin:0 auto;padding:90px 40px 60px;height:100%;overflow:auto}
+.detail .x{position:absolute;top:22px;right:26px;width:54px;height:54px;border-radius:50%;border:0;background:#0e100f;color:#fffce1;font-size:22px;cursor:pointer}
+.detail .yr{font-weight:700;opacity:.7}
+.detail h3{font-size:clamp(56px,8vw,120px);margin:12px 0 22px}
+.detail p.sum{font-size:21px;max-width:760px}
+.detail .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.detail .flow div{background:#0e100f;color:#fffce1;border-radius:20px;padding:22px}
+.detail .flow b{display:block;font-family:var(--display);font-size:26px;color:var(--lime);margin-bottom:6px}
+.detail .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.detail .tags span{background:rgba(14,16,15,.12);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
+.detail .soon{margin-top:30px;font-size:14px;opacity:.7}
+
+/* research */
+.papers{display:grid;gap:14px}
+.paper{display:grid;grid-template-columns:120px 1fr auto;gap:28px;align-items:center;background:var(--panel);border-radius:24px;padding:28px 32px;text-decoration:none;transition:background .2s}
+.paper:hover{background:var(--panel2)}
+.paper .yr{font-family:var(--display);font-weight:800;font-size:38px;color:var(--orange)}
+.paper h3{font-size:26px;line-height:1.12;letter-spacing:-.02em}
+.paper .venue{color:var(--muted);font-size:15px;margin-top:6px}
+.paper .go{background:var(--orange);color:#0e100f;border-radius:99px;padding:10px 18px;font-weight:700;font-size:14px;white-space:nowrap}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about h2{font-size:clamp(52px,6.4vw,94px)}
+.about .copy{color:var(--muted);font-size:19px;margin-top:26px;max-width:520px}
+.tline{position:relative;display:grid;gap:12px;padding-left:30px}
+.tline .rail{position:absolute;left:6px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:3px}
+.tline .rail i{position:absolute;inset:0;background:var(--green);transform-origin:top;transform:scaleY(0);border-radius:3px}
+.tl{display:grid;grid-template-columns:110px 1fr;gap:18px;background:var(--panel);border-radius:20px;padding:19px 22px}
+.tl .y{font-family:var(--display);font-weight:800;color:var(--dim)}
+.tl b{display:block;font-size:17px}
+.tl span{color:var(--muted);font-size:15px}
+.tl.now{background:var(--green);color:#0e100f}.tl.now .y,.tl.now span{color:rgba(14,16,15,.7)}
+
+/* contact */
+.contact{padding:150px 0 70px}
+.contact h2{font-size:clamp(64px,10.5vw,160px);cursor:default}
+.contact h2 .g{color:var(--green)}
+.contact h2 .ch{display:inline-block}
+.copy-mail{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.4vw,46px);background:none;border:0;color:var(--fg);cursor:pointer;margin-top:30px;border-bottom:4px solid var(--green);padding:0 0 4px;letter-spacing:-.02em}
+.copy-note{font-size:14px;color:var(--dim);margin-top:8px}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+footer{color:var(--dim);font-size:14px;padding:30px 0 50px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:1000px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .links .roll,.clock{display:none}
+  .paper{grid-template-columns:1fr}
+  .pcard{width:82vw;height:500px}
+  .detail .flow{grid-template-columns:1fr}
+  .wrap{padding:0 22px}.viewport{padding-left:22px}
+  .hero .wrap,.about{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .hero{padding-top:36px}
+  .hero h1{font-size:11.5vw}
+  .lanyard{top:-40px}
+  .lede{font-size:17px}
+  .stage{height:640px;margin-top:10px}
+  .stat{padding:20px}.stat .num{font-size:38px}
+  .sec-head h2,.about h2{font-size:15vw}
+  .contact h2{font-size:15vw}
+  .copy-mail{font-size:7vw}
+  .toggle span{padding:6px 9px}
+  .tl{grid-template-columns:1fr;gap:4px}
+  .detail .in{padding:84px 22px 40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#top">nur aslam<b>.</b></a>
+  <div class="links">
+    <a class="roll" href="#work"><span>Work</span><span>Work</span></a>
+    <a class="roll" href="#research"><span>Research</span><span>Research</span></a>
+    <a class="roll" href="#about"><span>About</span><span>About</span></a>
+    <a class="roll" href="#contact"><span>Contact</span><span>Contact</span></a>
+  </div>
+  <div style="display:flex;gap:14px;align-items:center">
+    <span class="clock" id="clock">Jakarta</span>
+    <button class="toggle" id="theme" aria-label="Switch theme"><i></i><span class="on">Evening</span><span>Morning</span></button>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="status"><i></i>Open to collaboration · Jakarta</span>
+      <h1><span id="h1a">llm systems teams can</span><span class="rot" id="rot">trust.</span></h1>
+      <p class="lede">I'm <b>Nur Aslam</b>, an AI Engineer at <b>Telkom Infranexia</b>. I build LLM systems that are cited, guarded and measured: a legal RAG assistant that cites its sources, a data agent whose numbers come from the query, not the model, and the LLM gateway behind them. Nearly 2 years in industry, plus 1.5 years of AI research published in IEEE Xplore.</p>
+      <div class="ctas">
+        <a class="btn btn-green" href="#work">See selected work</a>
+        <a class="btn btn-ghost" href="assets/CV-Muh-Nur-Aslam-EN.pdf" target="_blank">Download CV</a>
+        <a class="btn btn-ghost" href="https://github.com/NurAslam" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="drag-hint"><kbd>drag</kbd> the ID card to swing it · <kbd>tap</kbd> to flip</div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="lanyard" id="lanyard">
+        <div class="strap" id="strap"></div><div class="clip"></div>
+        <div class="card" id="card" tabindex="0" role="button" aria-label="ID card. Press Enter to flip">
+          <div class="face front">
+            <div class="head"><span class="logo">nur aslam.</span><span class="badge-id">ASLAM 123</span></div>
+            <div class="photo"><img src="assets/photo.jpg" width="507" height="520" alt="Photo of Muh Nur Aslam" decoding="async"></div>
+            <h3>MUH NUR ASLAM</h3>
+            <div class="role">AI Engineer · Telkom Infranexia</div>
+            <div class="chips"><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">AI Agents</span></div>
+            <span class="hint">tap to flip ↻</span>
+          </div>
+          <div class="face back">
+            <div class="row1"><span class="logo">nur aslam.</span><span class="lbl">BACK</span></div>
+            <h3>hi, i build ai<br>that teams use.</h3>
+            <dl>
+              <div><dt>Based in</dt><dd>Jakarta, Indonesia</dd></div>
+              <div><dt>Focus</dt><dd>LLM · RAG · AI Agents · LLMOps</dd></div>
+              <div><dt>Stack</dt><dd>Python · FastAPI · PostgreSQL · LangChain</dd></div>
+              <div><dt>Education</dt><dd>Master's in Informatics, UIN Sunan Kalijaga</dd></div>
+              <div><dt>Open to</dt><dd>Collaboration, workshops, AI projects</dd></div>
+            </dl>
+            <a class="btn btn-green" href="https://www.linkedin.com/in/muh-nur-aslam-006a8b182/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+            <span class="hint">tap to flip back ↻</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee"><div class="track" id="track"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>LangChain</span><span>RAG</span><span>AI Agents</span><span>LLM Evaluation</span><span>n8n</span><span>OpenShift</span><span>Docker</span><span>PyTorch</span></div></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="num" data-to="100" data-suffix="+">100+</div><p>internal regulation documents indexed for TELIS, now in pilot</p></div>
+      <div class="stat"><div class="num" data-to="200" data-suffix="+">200+</div><p>automated tests guarding an AI analytics agent (INSIDER)</p></div>
+      <div class="stat"><div class="num">5h→&lt;1h</div><p>daily data recap automated with n8n + GPT for Pertamina Patra Niaga</p></div>
+      <div class="stat"><div class="num" data-to="2">2</div><p>published papers, including IEEE iBioMed 2024 as lead researcher</p></div>
+    </div>
+  </div>
+
+  <section class="block" id="work">
+    <div class="wrap sec-head">
+      <h2 class="rv">selected<br>work.</h2>
+      <div class="wctl"><span class="count" id="count"><b>01</b> / 08</span><button class="arrow" id="prev" aria-label="Previous project">←</button><button class="arrow" id="next" aria-label="Next project">→</button></div>
+    </div>
+    <div class="viewport" id="viewport"><div class="wtrack" id="wtrack"></div></div>
+    <div class="wrap" style="padding:0"><div class="bar"><i id="wbar"></i></div></div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="research">
+      <div class="sec-head"><h2 class="rv">research.</h2><p class="rv">Research assistant at UIN Sunan Kalijaga (2023–2025): from experiment design to publication.</p></div>
+      <div class="papers">
+        <a class="paper rv" href="https://ieeexplore.ieee.org/document/10875833" target="_blank" rel="noopener">
+          <div class="yr">2024</div>
+          <div><h3>A Fusion of Transfer Learning Features on Breast Cancer Classification</h3><div class="venue">IEEE iBioMed 2024 · lead researcher &amp; presenter · 93% accuracy on mammography, 98% on ultrasound</div></div>
+          <span class="go">Read on IEEE ↗</span>
+        </a>
+        <a class="paper rv" href="https://doi.org/10.29207/resti.v8i5.5910" target="_blank" rel="noopener">
+          <div class="yr">2024</div>
+          <div><h3>Resampling Techniques and Classification Algorithms for Software Defect Prediction</h3><div class="venue">JURNAL RESTI · Vol. 8 No. 5 · co-author</div></div>
+          <span class="go">Read paper ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="about">
+      <div class="about">
+        <div>
+          <h2 class="rv">from pesantren<br>to production ai.</h2>
+          <p class="copy rv">I studied informatics on the PBSB scholarship, wrote my master's thesis on small language models for Python code generation, and now ship AI that real teams depend on. I care about AI that is accurate, safe and cheap to run.</p>
+        </div>
+        <div class="tline" id="tline"><div class="rail"><i id="rail"></i></div>
+          <div class="tl"><div class="y">2012–2018</div><div><b>Pesantren IMMIM Putra</b><span>Makassar</span></div></div>
+          <div class="tl"><div class="y">2018–2022</div><div><b>Bachelor's in Informatics Engineering</b><span>UIN Maulana Malik Ibrahim Malang · PBSB scholarship</span></div></div>
+          <div class="tl"><div class="y">2023–2025</div><div><b>Master's in Informatics + Research Assistant</b><span>UIN Sunan Kalijaga · GPA 3.80 · IEEE publication</span></div></div>
+          <div class="tl"><div class="y">2025–2026</div><div><b>AI Engineer, Urbansolv</b><span>Bandung · forecasting, automation, geospatial</span></div></div>
+          <div class="tl now"><div class="y">2026–now</div><div><b>AI Engineer, Telkom Infranexia</b><span>Jakarta · RAG, agents, LLM gateway</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 id="bigtext">let's build something <span class="g">useful.</span></h2>
+      <button class="copy-mail" id="mail" data-mail="hinuraslam@gmail.com">hinuraslam@gmail.com</button>
+      <div class="copy-note">Click to copy</div>
+      <div class="row">
+        <a class="btn btn-green" href="https://www.linkedin.com/in/muh-nur-aslam-006a8b182/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/NurAslam" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="assets/CV-Muh-Nur-Aslam-EN.pdf" target="_blank">Download CV</a>
+      </div>
+    </section>
+    <footer><span>© 2026 Muh Nur Aslam</span><span>No WebGL, no loader. Built with GSAP.</span></footer>
+  </div>
+</main>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Project detail"><button class="x" id="dx" aria-label="Close">✕</button><div class="in" id="din"></div></div>
+
+
+<script>
+const P=[
+ {t:'TELIS',c:'c-green',yr:'Telkom Infranexia · 2026',url:'case-telis.html',p:'A private legal AI assistant over 100+ internal regulation documents, with cited answers.',tags:['FastAPI','MySQL','BM25','Nuxt'],
+  sum:'Staff ask legal and policy questions in plain Indonesian. TELIS retrieves the relevant regulation chunks and streams an answer that cites the exact articles it used.',flow:[['Ask','Question in plain Indonesian'],['Find','BM25 retrieval over regulation chunks'],['Cite','Streamed answer with cited articles']]},
+ {t:'INSIDER AI',c:'c-pink',yr:'Telkom Infranexia · 2026',url:'case-insider.html',p:'A LangChain agent that answers questions about fiber-network infrastructure, read-only.',tags:['LangChain','Guardrails','200+ tests','OpenShift'],
+  sum:'Plain-language questions become read-only PostgreSQL queries behind four guardrail layers, so every number comes from the query, not the model.',flow:[['Guard','Four guardrail layers on input and SQL'],['Query','Read-only PostgreSQL access'],['Test','200+ automated tests on every change']]},
+ {t:'LLM Gateway',c:'c-lilac',yr:'Telkom Infranexia · 2026',p:'One OpenAI-compatible endpoint for internal teams to reach approved LLMs.',tags:['OpenShift (OKD)','Harbor','Usage monitoring'],
+  sum:'Internal teams reach approved LLMs through one OpenAI-compatible endpoint, with per-project API keys, token quotas and usage monitoring.',flow:[['Keys','Per-project API keys'],['Quotas','Token quotas per team'],['Watch','Usage and spend monitoring']]},
+ {t:'Recap Bot',c:'c-orange',yr:'Urbansolv · Pertamina Patra Niaga',p:'An n8n + GPT workflow that turned a 5+ hour daily data recap into under 1 hour.',tags:['n8n','GPT','Automation'],
+  sum:'A daily operational recap that took more than five hours by hand now runs as an n8n + GPT workflow in under one hour.',flow:[['Collect','Pull the daily data'],['Summarise','GPT writes the recap'],['Deliver','Sent automatically every day']]},
+ {t:'WTP Forecast',c:'c-blue',yr:'Urbansolv · ITB Jatinangor',p:'AI forecasting for a water treatment plant to support daily operations.',tags:['scikit-learn','Time series','Python'],
+  sum:'Forecasting models for a water treatment plant at ITB Jatinangor, helping operators plan ahead instead of reacting.',flow:[['Data','Plant sensor history'],['Model','Time-series forecasting'],['Use','Daily operational planning']]},
+ {t:'Smart Building',c:'c-yellow',yr:'Urbansolv · 2025',p:'ML-based sensor simulation for a smart building, streamed over MQTT.',tags:['ML','MQTT','IoT'],
+  sum:'Simulated building sensors with machine learning so the smart-building platform could be built and tested before hardware arrived.',flow:[['Simulate','ML-generated sensor readings'],['Stream','Published over MQTT'],['Test','Platform tested end to end']]},
+ {t:'Coastal WebGIS',c:'c-lime',yr:'Urbansolv · KKP',p:'A WebGIS mapping coastal reclamation from 2015 to 2025 for policy work.',tags:['PostGIS','WebGIS','Remote sensing'],
+  sum:'Ten years of coastal reclamation mapped into a WebGIS for the Ministry of Marine Affairs and Fisheries (KKP).',flow:[['Map','2015–2025 coastal change'],['Store','PostGIS spatial database'],['Share','Interactive WebGIS for policy']]},
+ {t:'Retail Scraper',c:'c-cream',yr:'Urbansolv · 2025',p:'About 2,000 retail locations scraped and mapped across Java.',tags:['Scraping','Python','Geospatial'],
+  sum:'Collected and cleaned about 2,000 retail locations across Java into a geospatial dataset for analysis.',flow:[['Scrape','~2,000 locations'],['Clean','Deduplicate and geocode'],['Map','Ready for spatial analysis']]}
+];
+window.P_DATA=P;
+const wt=document.getElementById('wtrack');
+wt.innerHTML=P.map((p,i)=>`<article class="pcard ${p.c}" data-i="${i}" ${p.url?'data-case':''} tabindex="0" role="button" aria-label="Open ${p.t}"><div class="yr">${p.yr}</div><span class="kind">${p.url?'Case study →':'Summary'}</span><h3>${p.t}</h3><p>${p.p}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="open">↗</span></article>`).join('');
+// clock
+const ck=document.getElementById('clock');const tick=()=>ck.textContent='Jakarta '+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).format(new Date())+' (UTC+7)';tick();setInterval(tick,30000);
+</script>
+<script src="assets/gsap.min.js" defer></script>
+<script src="assets/ScrollTrigger.min.js" defer></script>
+<script src="assets/SplitText.min.js" defer></script>
+<script src="assets/Draggable.min.js" defer></script>
+<script src="assets/InertiaPlugin.min.js" defer></script>
+<script src="assets/Flip.min.js" defer></script>
+<script src="assets/ScrambleTextPlugin.min.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TELIS, legal AI assistant · Case study · Nur Aslam</title>
+<meta name="description" content="Case study: a private legal AI assistant over 100+ internal regulations that cites its sources and abstains instead of guessing.">
+<script>try{var c=sessionStorage.getItem('cover');if(c){sessionStorage.removeItem('cover');document.documentElement.style.setProperty('--cover',c);document.documentElement.classList.add('has-cover');}}catch(e){}</script>
+<style>@view-transition{navigation:auto}.cover{display:none;position:fixed;inset:0;z-index:100;background:var(--cover);pointer-events:none}.has-cover .cover{display:block}</style>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken.woff2" crossorigin>
+<style>
+@font-face{font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 600; font-stretch: 100%; font-display: swap; src: url(assets/fonts/bricolage.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 800; font-stretch: 100%; font-display: swap; src: url(assets/fonts/bricolage.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/hanken.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/hanken.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/hanken.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/hanken.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{--bg:#0e100f;--fg:#fffce1;--muted:#bbbaa6;--dim:#7c7c6f;--panel:#191919;--panel2:#242424;--line:#2c2d29;
+--green:#0ae448;--lime:#abff84;--pink:#fec5fb;--orange:#ff8709;--lilac:#9d95ff;--blue:#00bae2;
+--display:"Bricolage Grotesque",Arial,sans-serif;--body:"Hanken Grotesk",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.98}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1320px}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none}.logo b{color:var(--green)}
+.back{font-weight:600;font-size:15px;text-decoration:none;color:var(--muted)}.back:hover{color:var(--fg)}
+.progress{position:fixed;left:0;top:64px;height:3px;width:100%;background:var(--green);transform-origin:left;transform:scaleX(0);z-index:51}
+
+.hero{padding:70px 0 30px}
+.label{font-size:14px;font-weight:600;color:var(--green)}
+.hero h1{font-size:clamp(90px,15vw,210px);margin:14px 0 22px}
+.hero .one{font-size:clamp(20px,2.2vw,26px);max-width:820px;line-height:1.4}
+.metas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px}
+.meta{background:var(--panel);border-radius:18px;padding:16px 18px}
+.meta dt{font-size:12.5px;font-weight:700;color:var(--dim);margin-bottom:4px}
+.meta dd{font-size:15px;line-height:1.4}
+.meta .pill{display:inline-block;background:var(--orange);color:#0e100f;border-radius:99px;padding:1px 10px;font-weight:700;font-size:13.5px}
+
+.tldr{background:var(--green);color:#0e100f;border-radius:28px;padding:30px 34px;margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.tldr h3{font-size:24px;margin-bottom:6px}
+.tldr p{font-size:15.5px}
+
+section.s{padding:110px 0 0}
+.s h2{font-size:clamp(50px,6.4vw,88px);margin-bottom:28px}
+.s .intro{font-size:20px;color:var(--muted);max-width:780px}
+.s .intro b{color:var(--fg);font-weight:600}
+
+.cons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.con{background:var(--panel);border-radius:22px;padding:24px 26px}
+.con h3{font-size:24px;margin-bottom:8px;letter-spacing:-.02em}
+.con p{color:var(--muted);font-size:16px}
+.con .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;margin-bottom:12px;color:#0e100f}
+
+.decisions{display:grid;gap:12px;margin-top:10px}
+details.dec{background:var(--panel);border-radius:22px;overflow:hidden}
+details.dec summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:24px 28px}
+details.dec summary::-webkit-details-marker{display:none}
+details.dec summary h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+details.dec summary span.k{font-size:14px;color:var(--muted);display:block;margin-top:6px;font-family:var(--body);font-weight:500;letter-spacing:0}
+details.dec .plus{width:44px;height:44px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:22px;transition:transform .3s,background .3s}
+details.dec[open] .plus{transform:rotate(45deg);background:var(--green);color:#0e100f}
+details.dec .body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 28px 26px}
+details.dec .body div{background:var(--bg);border-radius:16px;padding:18px}
+details.dec .body b{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+details.dec .body .w b{color:var(--lime)}details.dec .body .t b{color:var(--orange)}details.dec .body .a b{color:var(--lilac)}
+details.dec .body p{font-size:15.5px;color:var(--muted)}
+
+.diagram{background:#fff;border-radius:28px;padding:18px;margin-top:10px}
+.diagram img{width:100%;height:auto;display:block}
+.cap{font-size:14.5px;color:var(--dim);margin-top:12px}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px;position:relative}
+.step{background:var(--panel);border-radius:20px;padding:20px;position:relative}
+.step .n{font-family:var(--display);font-weight:800;font-size:15px;color:var(--bg);background:var(--lime);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
+.step h3{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+.step p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.brakes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.brakes span{background:var(--panel2);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+
+.guards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.guard{border-radius:22px;padding:24px;color:#0e100f;min-height:200px;display:flex;flex-direction:column}
+.guard h3{font-size:25px;letter-spacing:-.02em;margin-bottom:8px}
+.guard p{font-size:15.5px}
+.g1{background:var(--lime)}.g2{background:var(--pink)}.g3{background:var(--lilac)}.g4{background:var(--orange)}.g5{background:var(--blue)}.g6{background:#f5f1ea}
+
+.evalgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.metric{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:var(--panel);border-radius:18px;padding:18px 22px;margin-bottom:10px}
+.metric b{display:block;font-size:17px}
+.metric span{font-size:14.5px;color:var(--muted)}
+.metric em{font-style:normal;font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px;background:var(--panel2);color:var(--orange);white-space:nowrap}
+.evalnote{background:var(--panel);border-radius:22px;padding:26px}
+.evalnote h3{font-size:26px;margin-bottom:10px;letter-spacing:-.02em}
+.evalnote ol{padding-left:20px;color:var(--muted);font-size:16px;display:grid;gap:8px}
+.evalnote ol b{color:var(--fg)}
+
+.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.res{background:var(--panel);border-radius:22px;padding:24px}
+.res .num{font-family:var(--display);font-weight:800;font-size:52px;letter-spacing:-.04em;line-height:1}
+.res:nth-child(1) .num{color:var(--green)}.res:nth-child(2) .num{color:var(--pink)}.res:nth-child(3) .num{color:var(--orange)}.res:nth-child(4) .num{color:var(--blue)}
+.res p{color:var(--muted);font-size:15px;margin-top:10px}
+
+.next3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.nx{background:var(--panel);border-radius:22px;padding:24px}
+.nx h3{font-size:23px;letter-spacing:-.02em;margin-bottom:8px}
+.nx p{color:var(--muted);font-size:15.5px}
+
+.video{aspect-ratio:16/9;background:var(--panel);border-radius:28px;display:grid;place-items:center;text-align:center}
+.video .play{width:96px;height:96px;border-radius:50%;background:var(--green);color:#0e100f;display:grid;place-items:center;font-size:30px;margin:0 auto 18px}
+.video p{color:var(--muted);font-size:16px}
+
+.nextcase{display:block;margin:110px 0 30px;background:var(--pink);color:#0e100f;border-radius:32px;padding:40px 44px;text-decoration:none}
+.nextcase span{font-size:14px;font-weight:700}
+.nextcase h2{font-size:clamp(60px,9vw,130px);display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.nextcase:hover h2 i{transform:translateX(12px)}
+.nextcase h2 i{font-style:normal;transition:transform .3s}
+footer{color:var(--dim);font-size:14px;padding:20px 0 50px}
+
+@media(max-width:900px){
+  .metas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tldr,.cons,.guards,.evalgrid,.results,.next3,details.dec .body{grid-template-columns:minmax(0,1fr)}
+  .pipe{grid-template-columns:minmax(0,1fr)}
+  .wrap{padding:0 22px}
+  .hero h1{font-size:26vw}
+}
+</style></head>
+<body>
+<div class="cover" id="cover"></div>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="index.html">nur aslam<b>.</b></a>
+  <a class="back" href="index.html#work">← All work</a>
+</div></nav>
+<div class="progress" id="progress"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="label rv">Case study 01 · Telkom Infranexia</div>
+    <h1 id="title">telis.</h1>
+    <p class="one rv">A private legal AI assistant that answers questions about 100+ internal regulations, cites the exact articles it used, and says "not found" instead of guessing.</p>
+    <dl class="metas">
+      <div class="meta rv"><dt>My role</dt><dd>AI Engineer, end to end: retrieval, pipeline, API, deployment</dd></div>
+      <div class="meta rv"><dt>Year</dt><dd>2026</dd></div>
+      <div class="meta rv"><dt>Status</dt><dd><span class="pill">Pilot</span><br>limited internal users</dd></div>
+      <div class="meta rv"><dt>Stack</dt><dd>Python · FastAPI · MySQL · BM25 · Nuxt</dd></div>
+      <div class="meta rv"><dt>Runs on</dt><dd>OpenShift (OKD), internal network only</dd></div>
+    </dl>
+    <div class="tldr rv">
+      <div><h3>What</h3><p>Employees ask about company regulations in plain Indonesian and get an answer with the articles it came from.</p></div>
+      <div><h3>Why it's different</h3><p>It is built to be checked: every claim points to a source, outdated rules are flagged, and weak evidence means no answer.</p></div>
+      <div><h3>What I did</h3><p>Designed the system, wrote the design decisions, and shipped the retrieval, nightly document sync, access control and deployment.</p></div>
+    </div>
+  </header>
+
+  <section class="s">
+    <h2 class="rv">the problem.</h2>
+    <p class="intro rv">Policy answers were spread across <b>100+ regulation documents</b> and their appendices. Finding the right article meant opening PDFs one by one. Documents are revised and replaced over time, so an answer can be correct for last year's version and wrong today. A general chatbot has never read these rules, so it cannot be trusted to quote them.</p>
+    <div class="cons">
+      <div class="con rv"><span class="tag" style="background:var(--pink)">Constraint</span><h3>Confidential documents</h3><p>Internal regulations cannot sit on a public service. Everything runs inside the company network, behind the existing company login.</p></div>
+      <div class="con rv"><span class="tag" style="background:var(--orange)">Constraint</span><h3>Rules change and expire</h3><p>New documents arrive, old ones are replaced. The assistant must know which version is in force.</p></div>
+      <div class="con rv"><span class="tag" style="background:var(--lilac)">Constraint</span><h3>Messy sources</h3><p>Some pages are scanned images and many rules live in appendices, not in the main text.</p></div>
+      <div class="con rv"><span class="tag" style="background:var(--lime)">Constraint</span><h3>Answers must be checkable</h3><p>In legal questions a confident wrong answer is worse than no answer. Users need to verify every claim.</p></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2 class="rv">key decisions.</h2>
+    <p class="intro rv" style="margin-bottom:26px">Each decision is written down with the alternative I rejected and what it costs. Click to open.</p>
+    <div class="decisions">
+      <details class="dec rv" open>
+        <summary><h3>Keyword search (BM25) before vectors<span class="k">Retrieval</span></h3><span class="plus">+</span></summary>
+        <div class="body">
+          <div class="w"><b>Why</b><p>Legal questions hinge on exact terms and document numbers. A keyword index finds them reliably, is small enough to live in memory, and needs no extra database.</p></div>
+          <div class="a"><b>Rejected</b><p>A vector database from day one: more moving parts, and harder to explain why a passage was retrieved.</p></div>
+          <div class="t"><b>Trade-off</b><p>Misses synonyms and paraphrases. Hybrid search (keywords + embeddings) is the next step, but only once the evaluation can prove it helps.</p></div>
+        </div>
+      </details>
+      <details class="dec rv">
+        <summary><h3>Abstain when the evidence is weak<span class="k">Answer quality</span></h3><span class="plus">+</span></summary>
+        <div class="body">
+          <div class="w"><b>Why</b><p>If the best match scores below a threshold, the system answers "not found" without calling the model at all. No evidence, no answer.</p></div>
+          <div class="a"><b>Rejected</b><p>Always letting the model answer and hoping the prompt keeps it honest.</p></div>
+          <div class="t"><b>Trade-off</b><p>Some answerable questions get refused. Wrong refusals are measured separately in the evaluation so the threshold can be tuned.</p></div>
+        </div>
+      </details>
+      <details class="dec rv">
+        <summary><h3>Version-aware citations<span class="k">Trust</span></h3><span class="plus">+</span></summary>
+        <div class="body">
+          <div class="w"><b>Why</b><p>Each document carries its status and which document replaced it. When an answer cites an expired rule, the user sees a warning and a link to the current one.</p></div>
+          <div class="a"><b>Rejected</b><p>Indexing only documents in force: users also ask about old rules, and history matters in disputes.</p></div>
+          <div class="t"><b>Trade-off</b><p>Metadata must stay in sync with the source system, which is why the nightly sync exists.</p></div>
+        </div>
+      </details>
+      <details class="dec rv">
+        <summary><h3>Nightly sync with brakes<span class="k">Data pipeline</span></h3><span class="plus">+</span></summary>
+        <div class="body">
+          <div class="w"><b>Why</b><p>A scheduled job detects new, changed and expired documents and updates the index without a restart, so nobody has to remember to re-upload PDFs.</p></div>
+          <div class="a"><b>Rejected</b><p>Manual uploads by an admin: easy to forget, and the index silently goes stale.</p></div>
+          <div class="t"><b>Trade-off</b><p>Automation can fail loudly at night. Cost caps, an anomaly brake, quarantine and a morning report keep a bad run from reaching users.</p></div>
+        </div>
+      </details>
+      <details class="dec rv">
+        <summary><h3>Pilot access that fails closed<span class="k">Security</span></h3><span class="plus">+</span></summary>
+        <div class="body">
+          <div class="w"><b>Why</b><p>Users sign in with the existing company login. A pilot allowlist in the backend decides who may use it; any missing or broken setting means "no access", not "open to all".</p></div>
+          <div class="a"><b>Rejected</b><p>Waiting for a role in the main portal, which would have delayed the pilot by months.</p></div>
+          <div class="t"><b>Trade-off</b><p>A second place to manage access. Written as a decision record with a clear exit: move to the portal role once it exists.</p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2 class="rv">how it works.</h2>
+    <p class="intro rv">Two paths: the question path that users see, and the nightly path that keeps the knowledge current.</p>
+    <div class="diagram rv" style="margin-top:28px"><img src="assets/diagram-telis.png" width="1280" height="796" loading="lazy" decoding="async" alt="Sequence diagram: employee asks in the web app, the auth proxy checks the login, the FastAPI service retrieves articles from the BM25 index, the LLM answers token by token, and the answer returns with validated citations."></div>
+    <p class="cap">One question, end to end: sign in, retrieve, answer with citations.</p>
+    <div class="pipe" id="pipe">
+      <div class="step"><div class="n">1</div><h3>Detect</h3><p>Find new, changed and expired documents in the source system.</p></div>
+      <div class="step"><div class="n">2</div><h3>Download</h3><p>Fetch the PDFs and fingerprint each file to skip unchanged ones.</p></div>
+      <div class="step"><div class="n">3</div><h3>Extract</h3><p>Text pages are read directly. Only scanned pages go to a vision model, cached per page.</p></div>
+      <div class="step"><div class="n">4</div><h3>Chunk</h3><p>Split by article, keep appendices attached to their document.</p></div>
+      <div class="step"><div class="n">5</div><h3>Publish</h3><p>Update the database; the live index rebuilds itself without downtime.</p></div>
+    </div>
+    <div class="brakes rv"><span>Cost cap per night</span><span>Max documents per run</span><span>Anomaly brake</span><span>Quarantine on conflicts</span><span>Backup before write</span><span>Morning report to the team</span></div>
+    <p class="cap">The nightly path. Each brake stops a bad run before it reaches users.</p>
+  </section>
+
+  <section class="s">
+    <h2 class="rv">guardrails.</h2>
+    <div class="guards">
+      <div class="guard g1 rv"><h3>Grounded only</h3><p>The model sees only the retrieved articles, never the open internet.</p></div>
+      <div class="guard g2 rv"><h3>Citations checked</h3><p>Reference cards are validated against what was actually retrieved.</p></div>
+      <div class="guard g3 rv"><h3>Outdated rules flagged</h3><p>Expired documents carry a warning and a link to their replacement.</p></div>
+      <div class="guard g4 rv"><h3>Read-only by design</h3><p>A code-level query allowlist: the app can read the documents and write feedback, nothing else. No deletes anywhere.</p></div>
+      <div class="guard g5 rv"><h3>Fail closed</h3><p>No login means 401, not on the pilot list means 403, database down means 503. Never silently open.</p></div>
+      <div class="guard g6 rv"><h3>No personal data in logs</h3><p>User identifiers are never logged; the pilot is evaluated with aggregates only.</p></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2 class="rv">evaluation.</h2>
+    <p class="intro rv" style="margin-bottom:30px">The part I'm working on now. A demo that looks right is not proof, so I'm building a test set before changing the retrieval. <b>Numbers will be published here once measured.</b></p>
+    <div class="evalgrid">
+      <div>
+        <div class="metric rv"><div><b>Retrieval hit</b><span>Was the passage holding the answer among the retrieved context?</span></div><em>measuring</em></div>
+        <div class="metric rv"><div><b>Correct answer</b><span>Core facts match the source, no false extra claims.</span></div><em>measuring</em></div>
+        <div class="metric rv"><div><b>Right version</b><span>Cites the rule in force, not an expired one.</span></div><em>measuring</em></div>
+        <div class="metric rv"><div><b>Confidently wrong</b><span>Answered when it should have said "not found". Target: as close to zero as possible.</span></div><em>measuring</em></div>
+        <div class="metric rv"><div><b>Wrong refusals</b><span>Said "not found" although the answer exists.</span></div><em>measuring</em></div>
+      </div>
+      <div class="evalnote rv">
+        <h3>How it's measured</h3>
+        <ol>
+          <li><b>Test questions</b> written the way employees ask, each with the exact source quote as the key.</li>
+          <li><b>Every key is checked</b> against the database: the quote must exist and be unique.</li>
+          <li><b>Code scores</b> what code can score (retrieval, abstain cases); an LLM judge scores the rest.</li>
+          <li><b>Manual spot check</b> of the judge on a sample, because judges have biases too.</li>
+          <li><b>Each run is stored</b> with the code version, so every change is compared to the last baseline.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2 class="rv">results so far.</h2>
+    <div class="results">
+      <div class="res rv"><div class="num">100+</div><p>regulation documents indexed, with appendices</p></div>
+      <div class="res rv"><div class="num">&lt;1 min</div><p>typical time to a full answer, streamed as it is written</p></div>
+      <div class="res rv"><div class="num">Nightly</div><p>automatic document sync, with cost caps and a morning report</p></div>
+      <div class="res rv"><div class="num">~50 ms</div><p>keyword search across the whole corpus, index held in memory</p></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2 class="rv">what's next.</h2>
+    <div class="next3">
+      <div class="nx rv"><h3>Baseline first</h3><p>Finish the evaluation and publish the numbers before touching retrieval.</p></div>
+      <div class="nx rv"><h3>Hybrid search</h3><p>Add embeddings next to keywords, and keep it only if the test set improves.</p></div>
+      <div class="nx rv"><h3>Conflicting rules</h3><p>A test category for two documents in force that disagree, and a way to show both.</p></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2 class="rv">demo.</h2>
+    <div class="video rv"><div><div class="play">▶</div><p>60-second walkthrough with dummy data · coming soon</p></div></div>
+  </section>
+
+  <a class="nextcase rv" href="case-insider.html"><span>Next case study</span><h2>insider ai. <i>→</i></h2></a>
+  <footer>© 2026 Muh Nur Aslam · Details are simplified and shown without confidential data.</footer>
+</main>
+
+<script src="assets/gsap.min.js" defer></script>
+<script src="assets/ScrollTrigger.min.js" defer></script>
+<script src="assets/SplitText.min.js" defer></script>
+<script>
+const cover=document.getElementById('cover');setTimeout(()=>cover.remove(),2500);
+addEventListener('DOMContentLoaded',()=>{
+  if(new URLSearchParams(location.search).has('static')||matchMedia('(prefers-reduced-motion: reduce)').matches||!window.gsap){cover.remove();document.querySelectorAll('details.dec').forEach(d=>d.open=true);return;}
+  gsap.registerPlugin(ScrollTrigger,SplitText);
+  const covered=document.documentElement.classList.contains('has-cover');
+  if(covered) gsap.to(cover,{yPercent:-100,duration:.8,ease:'expo.inOut',delay:.05,onComplete:()=>cover.remove()});
+  const s=SplitText.create('#title',{type:'chars'});
+  gsap.from(s.chars,{yPercent:110,opacity:0,stagger:.05,duration:.9,ease:'power4.out',delay:covered?.45:0});
+  gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+  ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:b=>gsap.from(b,{y:40,opacity:0,stagger:.07,duration:.7,ease:'power3.out'})});
+  gsap.from('#pipe .step',{y:50,opacity:0,stagger:.12,duration:.7,ease:'back.out(1.6)',scrollTrigger:{trigger:'#pipe',start:'top 85%',once:true}});
+  document.querySelectorAll('details.dec').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)gsap.from(d.querySelectorAll('.body div'),{y:20,opacity:0,stagger:.06,duration:.45,ease:'power3.out'});}));
+});
+</script>
+</body></html>
